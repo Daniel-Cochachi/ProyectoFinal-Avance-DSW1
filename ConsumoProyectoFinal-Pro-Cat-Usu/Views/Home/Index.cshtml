@@ -1,0 +1,248 @@
+@{
+    ViewData["Title"] = "Dashboard Central";
+    var prods = ViewBag.ProductosStock as IEnumerable<ConsumoProyectoFinal_Pro_Cat_Usu.Models.Producto>;
+}
+
+<!-- Cargar Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="page-title mb-1 fw-bold"><i class="fa-solid fa-chart-pie text-primary me-2"></i>Centro de Operaciones</h2>
+        <p class="text-body-secondary mb-0">Visión global de tu inventario y facturación del día.</p>
+    </div>
+    <div>
+        <a asp-controller="Ventas" asp-action="Caja" class="btn btn-primary-custom px-4 py-2 shadow-sm fw-bold rounded-pill">
+            <i class="fa-solid fa-cash-register me-2"></i> Abrir Caja POS
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Card Ingresos -->
+    <div class="col-md-6 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white;">
+            <div class="card-body d-flex flex-column justify-content-center p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <p class="mb-0 fw-medium text-white-50 text-uppercase tracking-wide" style="font-size: 0.85rem;">Ingresos Totales (S/)</p>
+                    <div class="bg-white bg-opacity-25 rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-sack-dollar fa-lg"></i>
+                    </div>
+                </div>
+                <h2 class="mb-0 fw-bolder" style="font-size: 2.2rem;">@(((decimal)ViewBag.TotalVentasSuma).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))</h2>
+            </div>
+            <div class="bg-black bg-opacity-10 px-4 py-2">
+                <small class="text-white-50"><i class="fa-solid fa-arrow-trend-up me-1"></i> Calculado de todas las ventas</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Transacciones -->
+    <div class="col-md-6 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+            <div class="card-body d-flex flex-column justify-content-center p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <p class="mb-0 fw-medium text-white-50 text-uppercase tracking-wide" style="font-size: 0.85rem;">Tickets Emitidos</p>
+                    <div class="bg-white bg-opacity-25 rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-receipt fa-lg"></i>
+                    </div>
+                </div>
+                <h2 class="mb-0 fw-bolder" style="font-size: 2.2rem;">@ViewBag.CantTransacciones</h2>
+            </div>
+            <div class="bg-black bg-opacity-10 px-4 py-2">
+                <small class="text-white-50"><i class="fa-solid fa-cart-shopping me-1"></i> Operaciones en caja fuerte</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Clientes -->
+    <div class="col-md-6 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); color: white;">
+            <div class="card-body d-flex flex-column justify-content-center p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <p class="mb-0 fw-medium text-white-50 text-uppercase tracking-wide" style="font-size: 0.85rem;">Cartera Clientes</p>
+                    <div class="bg-white bg-opacity-25 rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-users fa-lg"></i>
+                    </div>
+                </div>
+                <h2 class="mb-0 fw-bolder" style="font-size: 2.2rem;">@ViewBag.TotalClientes</h2>
+            </div>
+            <div class="bg-black bg-opacity-10 px-4 py-2">
+                <small class="text-white-50"><i class="fa-solid fa-id-card me-1"></i> Compradores registrados</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Alerta -->
+    <div class="col-md-6 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); color: white;">
+            <div class="card-body d-flex flex-column justify-content-center p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <p class="mb-0 fw-medium text-white-50 text-uppercase tracking-wide" style="font-size: 0.85rem;">Alerta Stock (&lt;10)</p>
+                    <div class="bg-white bg-opacity-25 rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
+                    </div>
+                </div>
+                <h2 class="mb-0 fw-bolder" style="font-size: 2.2rem;">@ViewBag.BajoStock</h2>
+            </div>
+            <div class="bg-black bg-opacity-10 px-4 py-2">
+                <a asp-controller="Producto" asp-action="Index" class="text-white text-decoration-none small"><i class="fa-solid fa-eye me-1"></i> Ir a abastecer inventario <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.7rem"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Columna Grafico de Stock Moderno -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 h-100" style="background-color: var(--bs-body-bg);">
+            <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0 px-4 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0 text-body"><i class="fa-solid fa-chart-bar text-primary me-2"></i>Top 5 Productos con más disponibilidad</h5>
+            </div>
+            <div class="card-body px-4 pb-4">
+                <div style="height: 280px; width: 100%;">
+                    <canvas id="stockChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Columna Links Rapidos -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100" style="background-color: var(--bs-body-bg);">
+            <div class="card-header bg-transparent border-bottom-0 pt-4 pb-0 px-4">
+                <h5 class="fw-bold mb-0 text-body"><i class="fa-solid fa-bolt text-warning me-2"></i>Accesos Rápidos</h5>
+            </div>
+            <div class="card-body p-4 d-flex flex-column gap-3">
+                
+                <a asp-controller="Ventas" asp-action="Index" class="text-decoration-none transition-hover">
+                    <div class="p-3 rounded-3 border border-secondary border-opacity-25 d-flex align-items-center" style="background-color: var(--bs-tertiary-bg);">
+                        <div class="bg-primary bg-opacity-10 rounded p-2 text-primary me-3">
+                            <i class="fa-solid fa-file-invoice-dollar fa-fw fa-lg"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-body">Historial de Ventas</h6>
+                            <small class="text-muted">Consulta y anula transacciones.</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ms-auto text-muted"></i>
+                    </div>
+                </a>
+
+                <a asp-controller="Cliente" asp-action="Index" class="text-decoration-none transition-hover">
+                    <div class="p-3 rounded-3 border border-secondary border-opacity-25 d-flex align-items-center" style="background-color: var(--bs-tertiary-bg);">
+                        <div class="bg-info bg-opacity-10 rounded p-2 text-info me-3">
+                            <i class="fa-solid fa-address-book fa-fw fa-lg"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-body">Gestión de Clientes</h6>
+                            <small class="text-muted">Directorio y DNI/RUC.</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ms-auto text-muted"></i>
+                    </div>
+                </a>
+
+                <a asp-controller="Producto" asp-action="Index" class="text-decoration-none transition-hover">
+                    <div class="p-3 rounded-3 border border-secondary border-opacity-25 d-flex align-items-center" style="background-color: var(--bs-tertiary-bg);">
+                        <div class="bg-success bg-opacity-10 rounded p-2 text-success me-3">
+                            <i class="fa-brands fa-product-hunt fa-fw fa-lg"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-body">Inventario Completo</h6>
+                            <small class="text-muted">Configura catálogos y precios.</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right ms-auto text-muted"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-hover > div {
+        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .transition-hover:hover > div {
+        transform: translateX(5px);
+        box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+        border-color: var(--primary-color) !important;
+    }
+    .tracking-wide {
+        letter-spacing: 0.05em;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Preparar data desde C#
+            const labels = [];
+            const dataP = [];
+            
+            @if(prods != null)
+            {
+                foreach(var pr in prods)
+                {
+                    <text>
+                    labels.push('@Html.Raw(pr.Nombre.Replace("'", "\\'"))');
+                    dataP.push(@pr.Stock);
+                    </text>
+                }
+            }
+
+            // Iniciar ChartJS
+            const ctx = document.getElementById('stockChart').getContext('2d');
+            
+            // Detectar modo oscuro de bootstrap leyendo el attributo de html
+            let isDarkMode = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+            let textColor = isDarkMode ? '#e0e0e0' : '#495057';
+            let gridColor = isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)';
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Unidades en Stock',
+                        data: dataP,
+                        backgroundColor: 'rgba(67, 97, 238, 0.7)',
+                        borderColor: 'rgba(67, 97, 238, 1)',
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: isDarkMode ? 'rgba(0,0,0,0.8)' : 'rgba(255,255,255,0.9)',
+                            titleColor: isDarkMode ? '#fff' : '#000',
+                            bodyColor: isDarkMode ? '#fff' : '#000',
+                            borderColor: gridColor,
+                            borderWidth: 1,
+                            padding: 10,
+                            boxPadding: 4
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: gridColor, drawBorder: false },
+                            ticks: { color: textColor, font: { family: "'Inter', sans-serif" } }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: { color: textColor, font: { family: "'Inter', sans-serif" }, maxRotation: 0, autoSkip: false }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

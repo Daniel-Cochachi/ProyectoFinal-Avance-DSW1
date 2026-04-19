@@ -1,0 +1,17 @@
+namespace InventarioPOS.Models
+{
+    public class DetalleVentaDTO
+    {
+        public int ProductoId { get; set; }
+        public int Cantidad { get; set; }
+        public decimal Precio { get; set; }
+        public decimal SubTotal { get; set; }
+    }
+
+    public class CompraVentaDTO
+    {
+        public int ClienteId { get; set; }
+        public decimal Total { get; set; }
+        public List<DetalleVentaDTO> Detalles { get; set; } = new List<DetalleVentaDTO>();
+    }
+}

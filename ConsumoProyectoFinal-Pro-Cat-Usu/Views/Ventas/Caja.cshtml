@@ -1,0 +1,279 @@
+@{
+    ViewData["Title"] = "Punto de Venta / Caja";
+    var clientes = ViewBag.Clientes as IEnumerable<ConsumoProyectoFinal_Pro_Cat_Usu.Models.Cliente>;
+    var productos = ViewBag.Productos as IEnumerable<ConsumoProyectoFinal_Pro_Cat_Usu.Models.Producto>;
+
+    // Color palette to randomly apply to icons for a richer look
+    var colores = new[] { "text-primary", "text-success", "text-danger", "text-warning", "text-info" };
+    var rnd = new Random();
+}
+
+<style>
+    .product-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        border-color: var(--primary-color) !important;
+    }
+    .cart-container {
+        height: calc(100vh - 180px);
+    }
+    .products-grid {
+        height: calc(100vh - 270px);
+        overflow-y: auto;
+    }
+</style>
+
+<div class="row g-4">
+    <!-- Seleccion de Productos y Cliente -->
+    <div class="col-lg-7 d-flex flex-column">
+        <div class="bg-white-rounded p-4 h-100 d-flex flex-column">
+            <h4 class="fw-bold mb-4"><i class="fa-solid fa-cash-register text-primary me-2"></i>Nueva Transacción</h4>
+            
+            <div class="mb-4">
+                <label class="form-label fw-semibold text-muted">Cliente Vinculado</label>
+                <div class="input-group input-group-lg shadow-sm border-0 rounded">
+                    <span class="input-group-text border-secondary border-opacity-25"><i class="fa-solid fa-user text-muted"></i></span>
+                    <select id="clienteSelect" class="form-select border-secondary border-opacity-25 fw-medium">
+                        <option value="">-- Público en General --</option>
+                        @if(clientes != null)
+                        {
+                            foreach (var c in clientes)
+                            {
+                                <option value="@c.ClienteId">@c.Nombre - @c.Documento</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-end mb-3">
+                <h6 class="fw-bold text-muted m-0">Menú de Productos Rápidos</h6>
+                <small class="text-secondary"><i class="fa-solid fa-circle-info me-1"></i>Clic para agregar 1 unid.</small>
+            </div>
+            
+            <div class="products-grid pe-2">
+                <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
+                    @if(productos != null)
+                    {
+                        foreach (var p in productos.Where(x => x.Estado && x.Stock > 0))
+                        {
+                            string colorIcono = colores[rnd.Next(colores.Length)];
+                            <div class="col">
+                                <div class="card h-100 shadow-sm text-center product-card border-secondary border-opacity-25" onclick="agregarAlCarrito(@p.ProductoId, '@p.Nombre.Replace("'", "\\'")', @p.PrecioVenta.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture), @p.Stock)">
+                                    <div class="card-body p-3 d-flex flex-column justify-content-between">
+                                        <div>
+                                            <div class="mb-3 mt-1">
+                                                <i class="fa-solid fa-box fa-2x @colorIcono opacity-75"></i>
+                                            </div>
+                                            <h6 class="card-title fw-bold mb-1" style="font-size: 0.85rem; line-height: 1.2;">@p.Nombre</h6>
+                                            <p class="text-muted mb-2" style="font-size: 0.75rem;">Stock: @p.Stock</p>
+                                        </div>
+                                        <div class="mt-auto">
+                                            <span class="btn btn-outline-secondary w-100 fs-6 py-1 fw-bold border-opacity-50" style="pointer-events: none;">S/ @p.PrecioVenta.ToString("0.00")</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket / Carrito -->
+    <div class="col-lg-5">
+        <div class="bg-white-rounded p-4 cart-container d-flex flex-column shadow-lg border-top border-4 border-primary">
+            <div class="text-center mb-4 pb-3 border-bottom border-dashed">
+                <h4 class="fw-bold m-0 text-body">Boleto de Venta</h4>
+                <small class="text-muted">Revise los ítems antes de cobrar</small>
+            </div>
+            
+            <div class="table-responsive flex-grow-1 pe-2" style="overflow-y: auto;">
+                <table class="table table-borderless align-middle" id="carritoTable">
+                    <thead class="text-muted small border-bottom">
+                        <tr>
+                            <th style="width: 45%">Artículo</th>
+                            <th class="text-center" style="width: 20%">Cant.</th>
+                            <th class="text-end" style="width: 25%">Importe</th>
+                            <th style="width: 10%"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="carritoBody">
+                        <!-- Items irán aquí -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-auto pt-4">
+                <div class="p-3 rounded-3 mb-3 border border-secondary border-opacity-25" style="background-color: var(--bs-tertiary-bg);">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-bold text-muted fs-5">TOTAL</span>
+                        <h2 class="fw-bold m-0 text-primary" id="lblTotal">S/ 0.00</h2>
+                    </div>
+                </div>
+                <button type="button" id="btnProcesarVenta" class="btn btn-primary-custom w-100 py-3 fw-bold fs-5 shadow rounded-3">
+                    <i class="fa-solid fa-check-circle me-2"></i> Procesar Venta Exitosamente
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let carrito = [];
+        
+        function agregarAlCarrito(id, nombre, precio, stock) {
+            let index = carrito.findIndex(p => p.id == id);
+            let cantTotal = 1;
+            
+            if (index >= 0) {
+                cantTotal = carrito[index].cantidad + 1;
+            }
+
+            if (cantTotal > stock) {
+                Swal.fire({
+                    title: 'Stock Insuficiente', 
+                    text: 'El producto ' + nombre + ' solo tiene ' + stock + ' unidades disponibles.', 
+                    icon: 'warning',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+                return;
+            }
+
+            if (index >= 0) {
+                carrito[index].cantidad = cantTotal;
+                carrito[index].subtotal = cantTotal * precio;
+            } else {
+                carrito.push({
+                    id: id,
+                    nombre: nombre,
+                    precio: precio,
+                    cantidad: 1,
+                    subtotal: precio
+                });
+            }
+
+            actualizarVista();
+        }
+
+        function cambiarCantidad(index, delta, stock) {
+            let nuevaCant = carrito[index].cantidad + delta;
+            
+            if (nuevaCant <= 0) {
+                eliminarItem(index);
+                return;
+            }
+            if (nuevaCant > stock) {
+                Swal.fire('Atención', 'Stock máximo alcanzado', 'warning');
+                return;
+            }
+            
+            carrito[index].cantidad = nuevaCant;
+            carrito[index].subtotal = nuevaCant * carrito[index].precio;
+            actualizarVista();
+        }
+
+        function eliminarItem(index) {
+            carrito.splice(index, 1);
+            actualizarVista();
+        }
+
+        function actualizarVista() {
+            let body = $('#carritoBody');
+            body.empty();
+            let total = 0;
+
+            if (carrito.length === 0) {
+                body.append('<tr><td colspan="4" class="text-center text-muted py-5"><i class="fa-solid fa-basket-shopping fa-3x mb-3 text-light"></i><br>El carrito está vacío</td></tr>');
+            } else {
+                carrito.forEach((item, index) => {
+                    total += item.subtotal;
+                    body.append(`
+                        <tr class="border-bottom">
+                            <td>
+                                <div class="fw-bold text-body text-truncate" style="max-width: 150px;" title="${item.nombre}">${item.nombre}</div>
+                                <small class="text-muted">S/ ${item.precio.toFixed(2)}</small>
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center align-items-center rounded-pill px-2 py-1" style="background-color: var(--bs-tertiary-bg);">
+                                    <button class="btn btn-sm btn-link text-body p-0 text-decoration-none" onclick="cambiarCantidad(${index}, -1, 9999)"><i class="fa-solid fa-minus" style="font-size:0.7rem"></i></button>
+                                    <span class="fw-bold mx-2 text-body" style="min-width: 20px;">${item.cantidad}</span>
+                                    <button class="btn btn-sm btn-link text-body p-0 text-decoration-none" onclick="cambiarCantidad(${index}, 1, 9999)"><i class="fa-solid fa-plus" style="font-size:0.7rem"></i></button>
+                                </div>
+                            </td>
+                            <td class="text-end fw-bold text-body fs-6">S/ ${item.subtotal.toFixed(2)}</td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-sm btn-outline-danger border-0 rounded-circle" onclick="eliminarItem(${index})"><i class="fa-solid fa-trash-can"></i></button>
+                            </td>
+                        </tr>
+                    `);
+                });
+            }
+            $('#lblTotal').text('S/ ' + total.toFixed(2));
+        }
+
+        $('#btnProcesarVenta').click(function () {
+            if (carrito.length === 0) {
+                Swal.fire('Carrito Vacío', 'Agrega algún producto.', 'warning');
+                return;
+            }
+
+            let clienteId = $('#clienteSelect').val();
+            if (!clienteId) {
+                Swal.fire('Selección Requerida', 'La base de datos requiere obligatoriamente asociar cada Venta a un Cliente registrado.', 'warning');
+                return;
+            }
+
+            let dataVenta = {
+                clienteId: parseInt(clienteId),
+                total: carrito.reduce((sum, i) => sum + i.subtotal, 0),
+                detalles: carrito.map(i => ({
+                    productoId: parseInt(i.id),
+                    cantidad: i.cantidad,
+                    precio: i.precio,
+                    subtotal: i.subtotal
+                }))
+            };
+
+            Swal.fire({
+                title: 'Procesando Venta...',
+                html: 'Guardando transacción e inventario...',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+
+            $.ajax({
+                url: '@Url.Action("ProcesarCaja", "Ventas")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(dataVenta),
+                success: function (res) {
+                    Swal.fire({
+                        title: '¡Pago Exitoso!',
+                        text: res.message,
+                        icon: 'success',
+                        confirmButtonText: 'Nueva Venta'
+                    }).then(() => {
+                        window.location.reload();
+                    });
+                },
+                error: function (err) {
+                    let msg = err.responseJSON ? err.responseJSON.message : 'Error de Servidor o Base de Datos. Pide a un programador que revise tu SP.';
+                    Swal.fire('Error de Procesamiento', msg, 'error');
+                }
+            });
+        });
+        
+        // Initial call
+        actualizarVista();
+    </script>
+}

@@ -1,0 +1,36 @@
+@model ConsumoProyectoFinal_Pro_Cat_Usu.Models.Cliente
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="bg-white-rounded p-4">
+            <h3 class="mb-4 fw-bold">Crear Nuevo Cliente</h3>
+            
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-muted">Nombre</label>
+                    <input type="text" asp-for="Nombre" class="form-control bg-light border-0" required autocomplete="off" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-muted">Documento</label>
+                    <input type="text" asp-for="Documento" class="form-control bg-light border-0" required autocomplete="off" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-muted">Teléfono</label>
+                    <input type="text" asp-for="Telefono" class="form-control bg-light border-0" required autocomplete="off" />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold text-muted">Dirección</label>
+                    <input type="text" asp-for="Direccion" class="form-control bg-light border-0" required autocomplete="off" />
+                </div>
+                
+                <div class="d-flex justify-content-end gap-3 mt-4">
+                    <a asp-action="Index" class="btn btn-light px-4">Cancelar</a>
+                    <button type="submit" class="btn btn-primary-custom px-4">Guardar Cliente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

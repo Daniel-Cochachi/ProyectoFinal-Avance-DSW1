@@ -1,0 +1,202 @@
+@model ConsumoProyectoFinal_Pro_Cat_Usu.Models.Usuario
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<style>
+    .login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--bg-color);
+        padding: 20px;
+    }
+
+    .login-split-card {
+        background: var(--card-bg);
+        width: 100%;
+        max-width: 950px;
+        min-height: 550px;
+        border-radius: 24px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        display: flex;
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* Left Side */
+    .login-left {
+        flex: 1;
+        background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        color: white;
+    }
+
+    .login-left-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .login-left::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -80px;
+        width: 150px;
+        height: 120%;
+        background: var(--card-bg);
+        border-radius: 50% 0 0 50%;
+        transform: translateY(-10%);
+        z-index: 1;
+        transition: background-color 0.3s;
+    }
+
+    /* Right Side */
+    .login-right {
+        flex: 1;
+        padding: 50px 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .auth-title {
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+    }
+
+    .auth-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        margin-bottom: 40px;
+    }
+
+    .custom-input {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 2px solid var(--border-color) !important;
+        border-radius: 0 !important;
+        padding-left: 35px !important;
+        padding-bottom: 10px !important;
+        color: var(--text-main) !important;
+        box-shadow: none !important;
+    }
+
+    .custom-input:focus {
+        border-bottom: 2px solid var(--primary-color) !important;
+    }
+
+    .input-icon-wrapper {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+    .input-icon-wrapper i {
+        position: absolute;
+        left: 5px;
+        top: 10px;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+    }
+
+    .btn-login {
+        background: #3b82f6;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: 600;
+        width: 100%;
+        color: white;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+    .btn-login:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    [data-theme="dark"] .btn-login {
+        background: #2563eb;
+    }
+    [data-theme="dark"] .btn-login:hover {
+        background: #1d4ed8;
+    }
+
+    /* Mobile adjustments */
+    @@media (max-width: 768px) {
+        .login-split-card {
+            flex-direction: column;
+            border-radius: 16px;
+        }
+        .login-left {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .login-left::after {
+            display: none;
+        }
+        .login-right {
+            padding: 40px 30px;
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-split-card">
+        
+        <!-- Left Banner -->
+        <div class="login-left">
+            <div class="login-left-content">
+                <img src="~/logo.png" alt="Logo" style="height: 60px; margin-bottom: 30px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));" onerror="this.outerHTML='<i class=\'fa-solid fa-store fa-3x mb-4\'></i>'" />
+                <h2 class="fw-bold mb-3" style="font-size: 2.2rem; line-height: 1.2;">Administra tu<br />Multiversa Market!</h2>
+                <p style="opacity: 0.85; font-size: 1rem; max-width: 80%;">Descubre la mejor manera de gestionar tu inventario, controlar el stock y registrar categorías en tiempo real.</p>
+            </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="login-right">
+            <div>
+                <h3 class="auth-title fw-bold">¡Hola!</h3>
+                <p class="auth-subtitle">Bienvenido de nuevo</p>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger border-0 text-danger rounded-3" style="background: rgba(239, 35, 60, 0.1);">
+                    <i class="fa-solid fa-circle-exclamation me-1"></i> @ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Index" method="post">
+                <div class="input-icon-wrapper">
+                    <i class="fa-regular fa-user"></i>
+                    <input asp-for="Username" class="form-control custom-input" placeholder="Nombre de usuario" required autocomplete="off" />
+                </div>
+                
+                <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                    <input asp-for="Password" type="password" class="form-control custom-input" placeholder="Contraseña" required />
+                </div>
+
+                <button type="submit" class="btn btn-login shadow-sm">
+                    Ingresar <i class="fa-solid fa-arrow-right ms-2"></i>
+                </button>
+            </form>
+            
+            <div class="text-center mt-5">
+                <p class="text-muted" style="font-size: 0.85rem;">Multiversa Market &copy; 2026</p>
+            </div>
+        </div>
+        
+    </div>
+</div>

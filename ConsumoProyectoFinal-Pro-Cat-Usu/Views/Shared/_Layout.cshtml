@@ -1,0 +1,181 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var token = HttpContextAccessor.HttpContext?.Session.GetString("Token");
+    bool isAuthenticated = !string.IsNullOrEmpty(token);
+    string currentPath = Context.Request.Path.Value?.ToLower() ?? "";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - POS Dashboard</title>
+    <!-- Bootstrap 5, FontAwesome, DataTables, SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>
+        const storedTheme = localStorage.getItem('theme') || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        if (storedTheme) {
+            document.documentElement.setAttribute('data-theme', storedTheme);
+        }
+    </script>
+</head>
+<body>
+    @if (isAuthenticated)
+    {
+        <div class="wrapper">
+            <!-- Sidebar -->
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <img src="~/logo.png" alt="Logo" style="height: 30px; margin-right: 10px; border-radius: 4px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline'" />
+                    <i class="fa-solid fa-store text-warning me-2" style="display:none;"></i>
+                    <span style="font-size: 1.1rem; letter-spacing: 0.5px;">Multiversa Market</span>
+                </div>
+                <ul class="sidebar-menu">
+                    <li class="menu-title">Principal</li>
+                    <li>
+                        <a asp-controller="Home" asp-action="Index" class="@(currentPath == "/" || currentPath.Contains("home") ? "active" : "")">
+                            <i class="fa-solid fa-chart-pie"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="menu-title">Gestión</li>
+                    <li>
+                        <a asp-controller="Categoria" asp-action="Index" class="@(currentPath.Contains("categoria") ? "active" : "")">
+                            <i class="fa-solid fa-layer-group"></i> Categorías
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Producto" asp-action="Index" class="@(currentPath.Contains("producto") ? "active" : "")">
+                            <i class="fa-solid fa-box-open"></i> Productos
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Clientes" asp-action="Index" class="@(currentPath.Contains("clientes") ? "active" : "")">
+                            <i class="fa-solid fa-users"></i> Clientes
+                        </a>
+                    </li>
+                    <li class="menu-title">Movimientos</li>
+                    <li>
+                        <a asp-controller="Ventas" asp-action="Caja" class="bg-primary bg-opacity-10 text-primary fw-bold @(currentPath.Contains("caja") ? "active text-white" : "")">
+                            <i class="fa-solid fa-cash-register"></i> POS Venta
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Ventas" asp-action="Index" class="@(currentPath.Contains("ventas") && !currentPath.Contains("caja") ? "active" : "")">
+                            <i class="fa-solid fa-cart-shopping"></i> Historial Ventas
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="DetalleVentas" asp-action="Index" class="@(currentPath.Contains("detalleventas") ? "active" : "")">
+                            <i class="fa-solid fa-list-check"></i> Detalle de Ventas
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Main Panel -->
+            <div class="main-panel">
+                <div class="topbar">
+                    <div>
+                        <button class="btn btn-light d-md-none"><i class="fa-solid fa-bars"></i></button>
+                    </div>
+                    <div class="topbar-right d-flex gap-3 align-items-center">
+                        <button class="btn btn-sm btn-outline-secondary rounded-circle" id="themeToggleBtnAuth" onclick="toggleTheme()" style="width: 35px; height: 35px;" title="Cambiar Tema">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                        <div class="dropdown">
+                            <div class="user-profile" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer; padding: 5px;">
+                                <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+                                <span>Administrador <i class="fa-solid fa-chevron-down ms-1 text-muted" style="font-size: 0.8em;"></i></span>
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 10px;">
+                                <li>
+                                    <a class="dropdown-item text-danger py-2 fw-medium" asp-controller="Usuario" asp-action="Logout">
+                                        <i class="fa-solid fa-right-from-bracket me-2"></i> Cerrar Sesión
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-wrapper">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Login Mode -->
+        <button class="btn btn-outline-secondary position-absolute top-0 end-0 m-4 rounded-circle" id="themeToggleBtnAnon" onclick="toggleTheme()" style="width: 45px; height: 45px; z-index: 1000;" title="Cambiar Tema">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+        @RenderBody()
+    }
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // Theme toggler logic
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            syncThemeIcons(newTheme);
+        }
+        
+        function syncThemeIcons(theme) {
+            const icons = document.querySelectorAll('#themeToggleBtnAuth i, #themeToggleBtnAnon i');
+            icons.forEach(i => {
+                i.className = theme === 'dark' ? 'fa-solid fa-suntext-warning' : 'fa-solid fa-moon text-secondary';
+                if(theme==='dark') { i.classList.remove('text-secondary'); i.classList.add('text-warning', 'fa-sun'); }
+                else { i.classList.remove('text-warning', 'fa-sun'); i.classList.add('text-secondary', 'fa-moon'); }
+            });
+        }
+        
+        // Init icon state on load
+        document.addEventListener("DOMContentLoaded", () => {
+            const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            syncThemeIcons(activeTheme);
+        });
+
+        // Init datatables for matching tables
+        $(document).ready(function() {
+            $('.datatable').DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json',
+                }
+            });
+        });
+
+        // SweetAlert Delete Confirmation Hook
+        function confirmDelete(formId, entityName) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "Se eliminará (lógicamente) " + entityName + ". ¡No podrás revertir esto directamente!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#f72585',
+                cancelButtonColor: '#8d99ae',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById(formId).submit();
+                }
+            })
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

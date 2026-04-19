@@ -1,0 +1,42 @@
+@model IEnumerable<ConsumoProyectoFinal_Pro_Cat_Usu.Models.DetalleVenta>
+@{
+    ViewData["Title"] = "Detalles de Venta";
+}
+
+<div class="row mb-4 align-items-center">
+    <div class="col-sm-6">
+        <h2 class="page-title m-0">Detalles de Venta</h2>
+    </div>
+</div>
+
+<div class="bg-white-rounded">
+    <div class="table-responsive">
+        <table class="table table-hover datatable align-middle">
+            <thead>
+                <tr>
+                    <th>ID Detalle</th>
+                    <th>ID Venta</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>SubTotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-muted">#@item.DetalleVentaId</td>
+                        <td>
+                            <span class="badge bg-secondary">Venta #@item.VentaId</span>
+                        </td>
+                        <td class="fw-medium">@item.NombreProducto</td>
+                        <td>@item.Cantidad</td>
+                        <td>@item.Precio.ToString("C")</td>
+                        <td class="fw-bold text-success">@item.SubTotal.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
