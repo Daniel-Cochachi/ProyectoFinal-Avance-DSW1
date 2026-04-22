@@ -40,6 +40,12 @@
                     </div>
                 </div>
                 
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-muted">URL de Imagen</label>
+                    <input type="text" asp-for="ImagenUrl" class="form-control bg-light border-0" placeholder="https://ejemplo.com/imagen.jpg" autocomplete="off" />
+                    <small class="text-muted">Proporciona un link directo a la imagen del producto.</small>
+                </div>
+                
                 <div class="d-flex justify-content-end gap-3 mt-4">
                     <a asp-action="Index" class="btn btn-light px-4">Cancelar</a>
                     <button type="submit" class="btn btn-primary-custom px-4">Guardar Producto</button>

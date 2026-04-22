@@ -50,6 +50,7 @@ namespace InventarioPOS.Controllers
             }
         }
 
+        [AllowAnonymous]
         [HttpPost("procesar")]
         public async Task<IActionResult> procesar(CompraVentaDTO compra)
         {

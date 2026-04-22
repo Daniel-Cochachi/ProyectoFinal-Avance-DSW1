@@ -23,7 +23,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Producto_Listar", con);
+                SqlCommand command = new SqlCommand("usp_Producto_Listar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 SqlDataReader reader = command.ExecuteReader();
                 while (reader.Read())
@@ -37,7 +37,8 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
                         Stock = reader.GetInt32(4),
                         CategoriaId = reader.GetInt32(5),
                         Estado = reader.GetBoolean(6),
-                        Categoria = reader.GetString(7)
+                        ImagenUrl = reader.IsDBNull(7) ? "" : reader.GetString(7),
+                        Categoria = reader.IsDBNull(8) ? "" : reader.GetString(8)
                     });
                 }
                 reader.Close();
@@ -55,7 +56,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Producto_Buscar", con);
+                SqlCommand command = new SqlCommand("usp_Producto_Buscar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@ProductoId", productoId);
                 SqlDataReader reader = command.ExecuteReader();
@@ -68,7 +69,8 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
                     producto.Stock = reader.GetInt32(4);
                     producto.CategoriaId = reader.GetInt32(5);
                     producto.Estado = reader.GetBoolean(6);
-                    producto.Categoria = reader.GetString(7);
+                    producto.ImagenUrl = reader.IsDBNull(7) ? "" : reader.GetString(7);
+                    producto.Categoria = reader.IsDBNull(8) ? "" : reader.GetString(8);
                 }
                 reader.Close();
                 con.Close();
@@ -85,7 +87,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Producto_BuscarCodigo", con);
+                SqlCommand command = new SqlCommand("usp_Producto_BuscarCodigo", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@Codigo", codigo);
                 SqlDataReader reader = command.ExecuteReader();
@@ -98,6 +100,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
                     producto.Stock = reader.GetInt32(4);
                     producto.CategoriaId = reader.GetInt32(5);
                     producto.Estado = reader.GetBoolean(6);
+                    producto.ImagenUrl = reader.IsDBNull(7) ? "" : reader.GetString(7);
                 }
                 reader.Close();
                 con.Close();
@@ -114,7 +117,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Producto_BuscarNombre", con);
+                SqlCommand command = new SqlCommand("usp_Producto_BuscarNombre", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@Nombre", nombre);
                 SqlDataReader reader = command.ExecuteReader();
@@ -129,7 +132,8 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
                         Stock = reader.GetInt32(4),
                         CategoriaId = reader.GetInt32(5),
                         Estado = reader.GetBoolean(6),
-                        Categoria = reader.GetString(7)
+                        ImagenUrl = reader.IsDBNull(7) ? "" : reader.GetString(7),
+                        Categoria = reader.IsDBNull(8) ? "" : reader.GetString(8)
                     });
                 }
                 reader.Close();
@@ -147,13 +151,14 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Producto_Insertar", con);
+                SqlCommand command = new SqlCommand("usp_Producto_Insertar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@Nombre", producto.Nombre);
                 command.Parameters.AddWithValue("@Codigo", producto.Codigo);
                 command.Parameters.AddWithValue("@PrecioVenta", producto.PrecioVenta);
                 command.Parameters.AddWithValue("@Stock", producto.Stock);
                 command.Parameters.AddWithValue("@CategoriaId", producto.CategoriaId);
+                command.Parameters.AddWithValue("@ImagenUrl", (object?)producto.ImagenUrl ?? DBNull.Value);
                 int filasAfectadas = command.ExecuteNonQuery();
                 resultado = filasAfectadas > 0;
                 con.Close();
@@ -170,7 +175,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Producto_Actualizar", con);
+                SqlCommand command = new SqlCommand("usp_Producto_Actualizar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@ProductoId", id);
                 command.Parameters.AddWithValue("@Nombre", producto.Nombre);
@@ -178,6 +183,8 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
                 command.Parameters.AddWithValue("@PrecioVenta", producto.PrecioVenta);
                 command.Parameters.AddWithValue("@Stock", producto.Stock);
                 command.Parameters.AddWithValue("@CategoriaId", producto.CategoriaId);
+                command.Parameters.AddWithValue("@Estado", producto.Estado);
+                command.Parameters.AddWithValue("@ImagenUrl", (object?)producto.ImagenUrl ?? DBNull.Value);
                 int filasAfectadas = command.ExecuteNonQuery();
                 resultado = filasAfectadas > 0;
                 con.Close();
@@ -194,7 +201,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Producto_Eliminar", con);
+                SqlCommand command = new SqlCommand("usp_Producto_Eliminar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@ProductoId", productoId);
                 int filasAfectadas = command.ExecuteNonQuery();

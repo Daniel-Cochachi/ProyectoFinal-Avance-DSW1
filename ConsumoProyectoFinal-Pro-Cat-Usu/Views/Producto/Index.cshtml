@@ -20,6 +20,7 @@
             <thead>
                 <tr>
                     <th>Código</th>
+                    <th>Imagen</th>
                     <th>Producto</th>
                     <th>Categoría</th>
                     <th>Precio</th>
@@ -33,6 +34,18 @@
                 {
                     <tr>
                         <td class="fw-bold text-muted">@item.Codigo</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImagenUrl))
+                            {
+                                <img src="@item.ImagenUrl" alt="@item.Nombre" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;" onerror="this.src='/img/no-image.png'; this.onerror=null;" />
+                            }
+                            else
+                            {
+                                <div class="bg-light d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; border-radius: 4px;">
+                                    <i class="fa-solid fa-image text-muted"></i>
+                                </div>
+                            }
+                        </td>
                         <td class="fw-medium">@item.Nombre</td>
                         <td><span class="badge bg-light text-dark border">@item.Categoria</span></td>
                         <td class="fw-bold text-success">S/ @item.PrecioVenta.ToString("0.00")</td>

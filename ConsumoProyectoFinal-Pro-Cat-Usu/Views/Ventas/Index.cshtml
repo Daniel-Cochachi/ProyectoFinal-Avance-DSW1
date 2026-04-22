@@ -30,15 +30,11 @@
                         <td>@item.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
                         <td class="fw-medium">@item.NombreCliente</td>
                         <td class="fw-bold text-success">@item.Total.ToString("C")</td>
-                        <td class="text-end border-0">
-                            <a asp-action="Edit" asp-route-id="@item.VentaId" class="btn btn-sm btn-light text-primary btn-action border border-primary-subtle" title="Editar">
-                                <i class="fa-solid fa-pen"></i>
+                        <td class="text-end">
+                            <a href="@Url.Action("Details", "Ventas", new { id = item.VentaId })" class="btn btn-sm btn-outline-info">
+                                <i class="fas fa-eye"></i> Detalle
                             </a>
-                            <a asp-action="Delete" asp-route-id="@item.VentaId" class="btn btn-sm btn-light text-danger btn-action border border-danger-subtle" title="Eliminar">
-                                <i class="fa-solid fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
+                        </td>                    </tr>
                 }
             </tbody>
         </table>

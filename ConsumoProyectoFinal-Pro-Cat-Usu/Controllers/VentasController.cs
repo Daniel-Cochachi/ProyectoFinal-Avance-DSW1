@@ -10,12 +10,14 @@ namespace ConsumoProyectoFinal_Pro_Cat_Usu.Controllers
         private readonly VentaService _service;
         private readonly ClienteService _clienteService;
         private readonly ProductoService _productoService;
+        private readonly DetalleVentaService _detalleService;
 
-        public VentasController(VentaService service, ClienteService clienteService, ProductoService productoService)
+        public VentasController(VentaService service, ClienteService clienteService, ProductoService productoService, DetalleVentaService detalleService)
         {
             _service = service;
             _clienteService = clienteService;
             _productoService = productoService;
+            _detalleService = detalleService;
         }
 
         private string? Token => HttpContext.Session.GetString("Token");
@@ -25,6 +27,19 @@ namespace ConsumoProyectoFinal_Pro_Cat_Usu.Controllers
             if (string.IsNullOrEmpty(Token)) return RedirectToAction("Index", "Usuario");
             var lista = await _service.GetVentasAsync(Token);
             return View(lista);
+        }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            if (string.IsNullOrEmpty(Token)) return RedirectToAction("Index", "Usuario");
+            
+            var venta = await _service.GetVentaAsync(id, Token);
+            if (venta == null) return NotFound();
+
+            var detalles = await _detalleService.GetDetallesByVentaAsync(id, Token);
+            ViewBag.Detalles = detalles;
+
+            return View(venta);
         }
 
         public async Task<IActionResult> Delete(int id)

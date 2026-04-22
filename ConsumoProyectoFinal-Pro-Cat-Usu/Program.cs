@@ -30,6 +30,10 @@ builder.Services.AddHttpClient<VentaService>(client =>
 {
     client.BaseAddress = new Uri("https://localhost:7126/");
 });
+builder.Services.AddHttpClient<UsuarioService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7126/");
+});
 builder.Services.AddHttpClient<DetalleVentaService>(client =>
 {
     client.BaseAddress = new Uri("https://localhost:7126/");
@@ -55,6 +59,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Usuario}/{action=Index}/{id?}"); // Default to Login
+    pattern: "{controller=Tienda}/{action=Index}/{id?}");
 
 app.Run();

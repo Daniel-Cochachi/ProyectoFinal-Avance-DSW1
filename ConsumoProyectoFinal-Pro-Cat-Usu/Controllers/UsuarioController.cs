@@ -41,7 +41,7 @@ namespace ConsumoProyectoFinal_Pro_Cat_Usu.Controllers
         public IActionResult Logout()
         {
             HttpContext.Session.Remove("Token");
-            return RedirectToAction("Index");
+            return RedirectToAction("Index", "Tienda");
         }
     }
 }

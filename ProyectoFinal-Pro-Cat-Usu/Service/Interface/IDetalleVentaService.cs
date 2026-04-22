@@ -1,4 +1,4 @@
-﻿using InventarioPOS.Models;
+using InventarioPOS.Models;
 
 namespace InventarioPOS.Services.Interfaces
 {
@@ -6,5 +6,6 @@ namespace InventarioPOS.Services.Interfaces
     {
         List<DetalleVenta> GetDetalleVentas();
         DetalleVenta GetDetalleVentaById(int DetalleVentaId);
+        List<DetalleVenta> GetDetalleVentasByVentaId(int ventaId);
     }
 }

@@ -29,7 +29,9 @@ namespace InventarioPOS.Services
                         VentaId = dr.GetInt32(0),
                         Fecha = dr.GetDateTime(1),
                         NombreCliente = dr.IsDBNull(2) ? "" : dr.GetString(2),
-                        Total = dr.GetDecimal(3)
+                        Total = dr.GetDecimal(3),
+                        Origen = dr.IsDBNull(4) ? "Tienda" : dr.GetString(4),
+                        EstadoVenta = dr.IsDBNull(5) ? "Completado" : dr.GetString(5)
                     });
                 }
                 dr.Close();
@@ -74,6 +76,8 @@ namespace InventarioPOS.Services
                     cmd.CommandType = System.Data.CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@ClienteId", venta.ClienteId);
                     cmd.Parameters.AddWithValue("@Total", venta.Total);
+                    cmd.Parameters.AddWithValue("@Origen", venta.Origen ?? "Tienda");
+                    cmd.Parameters.AddWithValue("@EstadoVenta", venta.EstadoVenta ?? "Completado");
                     int validate = cmd.ExecuteNonQuery();
                     flag = validate > 0 ? true : false;
                     tran.Commit();
@@ -153,6 +157,8 @@ namespace InventarioPOS.Services
                     cmdVenta.CommandType = System.Data.CommandType.StoredProcedure;
                     cmdVenta.Parameters.AddWithValue("@ClienteId", compra.ClienteId);
                     cmdVenta.Parameters.AddWithValue("@Total", compra.Total);
+                    cmdVenta.Parameters.AddWithValue("@Origen", compra.Origen ?? "Tienda");
+                    cmdVenta.Parameters.AddWithValue("@EstadoVenta", compra.EstadoVenta ?? "Completado");
                     
                     // Ejecutamos Scalar porque el SP (modificado) devuelve el ID insertado
                     object resultId = cmdVenta.ExecuteScalar();

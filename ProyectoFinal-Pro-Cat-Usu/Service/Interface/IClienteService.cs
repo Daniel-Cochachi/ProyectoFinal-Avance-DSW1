@@ -1,4 +1,4 @@
-﻿using InventarioPOS.Models;
+using InventarioPOS.Models;
 
 namespace InventarioPOS.Services.Interfaces
 {
@@ -9,5 +9,6 @@ namespace InventarioPOS.Services.Interfaces
         bool InsertCliente(Cliente cliente);
         bool UpdateCliente(Cliente cliente);
         bool DeleteCliente(int ClienteId);
+        Cliente Login(string email, string password);
     }
 }

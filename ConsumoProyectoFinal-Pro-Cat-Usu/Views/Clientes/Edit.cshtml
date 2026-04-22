@@ -23,9 +23,17 @@
                     <label class="form-label fw-semibold text-muted">Teléfono</label>
                     <input type="text" asp-for="Telefono" class="form-control bg-light border-0" required autocomplete="off" />
                 </div>
-                <div class="mb-4">
+                <div class="mb-3">
                     <label class="form-label fw-semibold text-muted">Dirección</label>
                     <input type="text" asp-for="Direccion" class="form-control bg-light border-0" required autocomplete="off" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-muted">Correo Electrónico</label>
+                    <input type="email" asp-for="Email" class="form-control bg-light border-0" required autocomplete="off" />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold text-muted">Contraseña</label>
+                    <input type="password" asp-for="Password" class="form-control bg-light border-0" required autocomplete="off" />
                 </div>
                 <div class="form-check form-switch mt-3 pl-0 d-flex align-items-center gap-2">
                     <input class="form-check-input m-0" style="width:2.5em;height:1.25em" type="checkbox" role="switch" asp-for="Estado">

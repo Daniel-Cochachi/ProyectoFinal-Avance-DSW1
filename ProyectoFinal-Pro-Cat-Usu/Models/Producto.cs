@@ -12,5 +12,6 @@ namespace ProyectoFinal_Pro_Cat_Usu.Models
 
         // Campo extra del JOIN con Categorias
         public string? Categoria { get; set; }
+        public string? ImagenUrl { get; set; }
     }
 }

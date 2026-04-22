@@ -10,5 +10,6 @@ namespace ConsumoProyectoFinal_Pro_Cat_Usu.Models
         public int CategoriaId { get; set; }
         public bool Estado { get; set; } = true;
         public string? Categoria { get; set; }
+        public string? ImagenUrl { get; set; }
     }
 }

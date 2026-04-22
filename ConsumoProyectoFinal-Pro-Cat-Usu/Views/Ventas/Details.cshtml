@@ -1,0 +1,79 @@
+@model ConsumoProyectoFinal_Pro_Cat_Usu.Models.Venta
+@{
+    ViewData["Title"] = "Detalle de Venta";
+    var detalles = ViewBag.Detalles as List<ConsumoProyectoFinal_Pro_Cat_Usu.Models.DetalleVenta>;
+}
+
+<div class="row mb-4 align-items-center">
+    <div class="col-sm-6">
+        <h2 class="page-title m-0">Venta #@Model.VentaId</h2>
+    </div>
+    <div class="col-sm-6 text-end">
+        <a asp-action="Index" class="btn btn-light border">
+            <i class="fa-solid fa-arrow-left me-1"></i> Volver al Historial
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="bg-white-rounded mb-4">
+            <h5 class="mb-3 border-bottom pb-2">Información de la Venta</h5>
+            <div class="mb-3">
+                <label class="text-muted small d-block">Cliente</label>
+                <span class="fw-bold">@Model.NombreCliente</span>
+            </div>
+            <div class="mb-3">
+                <label class="text-muted small d-block">Fecha y Hora</label>
+                <span>@Model.Fecha.ToString("dd/MM/yyyy HH:mm")</span>
+            </div>
+            <div class="mb-0">
+                <label class="text-muted small d-block">Total de Venta</label>
+                <h3 class="text-success fw-bold">S/ @Model.Total.ToString("0.00")</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="bg-white-rounded">
+            <h5 class="mb-3 border-bottom pb-2">Productos Comprados</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Producto</th>
+                            <th class="text-center">Cant.</th>
+                            <th class="text-end">Precio</th>
+                            <th class="text-end">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (detalles != null && detalles.Any())
+                        {
+                            foreach (var item in detalles)
+                            {
+                                <tr>
+                                    <td class="fw-medium">@item.NombreProducto</td>
+                                    <td class="text-center">@item.Cantidad</td>
+                                    <td class="text-end">S/ @item.Precio.ToString("0.00")</td>
+                                    <td class="text-end fw-bold">S/ @item.SubTotal.ToString("0.00")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No hay detalles para esta venta.</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-light">
+                            <td colspan="3" class="text-end fw-bold">TOTAL GENERAL</td>
+                            <td class="text-end fw-bold text-success h5 mb-0">S/ @Model.Total.ToString("0.00")</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -23,7 +23,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Categoria_Listar", con);
+                SqlCommand command = new SqlCommand("usp_Categoria_Listar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 SqlDataReader reader = command.ExecuteReader();
                 while (reader.Read())
@@ -50,7 +50,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Categoria_Buscar", con);
+                SqlCommand command = new SqlCommand("usp_Categoria_Buscar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@CategoriaId", categoriaId);
                 SqlDataReader reader = command.ExecuteReader();
@@ -75,7 +75,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Categoria_BuscarNombre", con);
+                SqlCommand command = new SqlCommand("usp_Categoria_BuscarNombre", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@Nombre", nombre);
                 SqlDataReader reader = command.ExecuteReader();
@@ -103,7 +103,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Categoria_Insertar", con);
+                SqlCommand command = new SqlCommand("usp_Categoria_Insertar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@Nombre", categoria.Nombre);
                 int filasAfectadas = command.ExecuteNonQuery();
@@ -122,7 +122,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Categoria_Actualizar", con);
+                SqlCommand command = new SqlCommand("usp_Categoria_Actualizar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@CategoriaId", id);
                 command.Parameters.AddWithValue("@Nombre", categoria.Nombre);
@@ -142,7 +142,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Categoria_Eliminar", con);
+                SqlCommand command = new SqlCommand("usp_Categoria_Eliminar", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@CategoriaId", categoriaId);
                 int filasAfectadas = command.ExecuteNonQuery();

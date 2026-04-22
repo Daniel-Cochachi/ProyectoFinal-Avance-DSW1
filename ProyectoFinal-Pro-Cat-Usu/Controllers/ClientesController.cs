@@ -1,4 +1,4 @@
-﻿using InventarioPOS.Models;
+using InventarioPOS.Models;
 using InventarioPOS.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -50,6 +50,24 @@ namespace InventarioPOS.Controllers
             }
         }
 
+        [AllowAnonymous]
+        [HttpPost("register")]
+        [ActionName("register")]
+        public async Task<IActionResult> register([FromBody] Cliente cliente)
+        {
+            if (cliente == null) return BadRequest(new { Message = "Datos de cliente inválidos" });
+            
+            bool validate = _clienteService.InsertCliente(cliente);
+            if (validate)
+            {
+                return Ok(new { Message = "Registro exitoso!" });
+            }
+            else
+            {
+                return BadRequest(new { Message = "Error al procesar el registro en la base de datos." });
+            }
+        }
+
         [HttpPut("{id}")]
         public async Task<IActionResult> editar(int id, Cliente cliente)
         {
@@ -72,6 +90,18 @@ namespace InventarioPOS.Controllers
             }
             bool validate = _clienteService.DeleteCliente(id);
             return Ok(new { Message = "Cliente eliminado correctamente!" });
+        }
+
+        [AllowAnonymous]
+        [HttpPost("login")]
+        public async Task<IActionResult> login(string email, string password)
+        {
+            Cliente cliente = _clienteService.Login(email, password);
+            if (cliente.ClienteId == 0)
+            {
+                return BadRequest(new { Message = "Credenciales incorrectas" });
+            }
+            return Ok(cliente);
         }
     }
 }

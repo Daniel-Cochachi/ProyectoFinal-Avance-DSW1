@@ -31,7 +31,9 @@ namespace InventarioPOS.Services
                         Documento = dr.GetString(2),
                         Telefono = dr.GetString(3),
                         Direccion = dr.GetString(4),
-                        Estado = dr.GetBoolean(5)
+                        Email = dr.IsDBNull(5) ? "" : dr.GetString(5),
+                        Password = dr.IsDBNull(6) ? "" : dr.GetString(6),
+                        Estado = dr.GetBoolean(7)
                     });
                 }
                 dr.Close();
@@ -56,7 +58,9 @@ namespace InventarioPOS.Services
                     cliente.Documento = dr.GetString(2);
                     cliente.Telefono = dr.GetString(3);
                     cliente.Direccion = dr.GetString(4);
-                    cliente.Estado = dr.GetBoolean(5);
+                    cliente.Email = dr.IsDBNull(5) ? "" : dr.GetString(5);
+                    cliente.Password = dr.IsDBNull(6) ? "" : dr.GetString(6);
+                    cliente.Estado = dr.GetBoolean(7);
                 }
                 dr.Close();
             }
@@ -79,6 +83,8 @@ namespace InventarioPOS.Services
                     cmd.Parameters.AddWithValue("@Documento", cliente.Documento);
                     cmd.Parameters.AddWithValue("@Telefono", cliente.Telefono);
                     cmd.Parameters.AddWithValue("@Direccion", cliente.Direccion);
+                    cmd.Parameters.AddWithValue("@Email", (object)cliente.Email ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Password", (object)cliente.Password ?? DBNull.Value);
                     int validate = cmd.ExecuteNonQuery();
                     flag = validate > 0 ? true : false;
                     tran.Commit();
@@ -108,6 +114,8 @@ namespace InventarioPOS.Services
                     cmd.Parameters.AddWithValue("@Documento", cliente.Documento);
                     cmd.Parameters.AddWithValue("@Telefono", cliente.Telefono);
                     cmd.Parameters.AddWithValue("@Direccion", cliente.Direccion);
+                    cmd.Parameters.AddWithValue("@Email", (object)cliente.Email ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Password", (object)cliente.Password ?? DBNull.Value);
                     cmd.Parameters.AddWithValue("@Estado", cliente.Estado);
                     int validate = cmd.ExecuteNonQuery();
                     flag = validate > 0 ? true : false;
@@ -144,6 +152,32 @@ namespace InventarioPOS.Services
                 }
             }
             return flag;
+        }
+        public Cliente Login(string email, string password)
+        {
+            Cliente cliente = new Cliente();
+            using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand("usp_Cliente_Login", con);
+                cmd.CommandType = System.Data.CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@Email", email);
+                cmd.Parameters.AddWithValue("@Password", password);
+                SqlDataReader dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    cliente.ClienteId = dr.GetInt32(0);
+                    cliente.Nombre = dr.GetString(1);
+                    cliente.Documento = dr.GetString(2);
+                    cliente.Telefono = dr.GetString(3);
+                    cliente.Direccion = dr.GetString(4);
+                    cliente.Email = dr.IsDBNull(5) ? "" : dr.GetString(5);
+                    cliente.Password = dr.IsDBNull(6) ? "" : dr.GetString(6);
+                    cliente.Estado = dr.GetBoolean(7);
+                }
+                dr.Close();
+            }
+            return cliente;
         }
     }
 }

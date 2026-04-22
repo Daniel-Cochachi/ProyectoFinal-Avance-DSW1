@@ -18,6 +18,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Controllers
             _productoService = productoService;
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> listar()
         {

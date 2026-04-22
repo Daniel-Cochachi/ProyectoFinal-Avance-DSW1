@@ -18,6 +18,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Controllers
             _categoriaService = categoriaService;
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> listar()
         {

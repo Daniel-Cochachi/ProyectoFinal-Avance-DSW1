@@ -1,0 +1,108 @@
+@model List<ConsumoProyectoFinal_Pro_Cat_Usu.Models.Producto>
+@{
+    Layout = "_LayoutTienda";
+    ViewData["Title"] = "Catálogo de Productos";
+    var categorias = ViewBag.Categorias as List<ConsumoProyectoFinal_Pro_Cat_Usu.Models.Categoria>;
+}
+
+<div class="hero-tienda text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Bienvenido a Nuestra Tienda</h1>
+        <p class="lead">Productos frescos y de calidad directamente a tu hogar.</p>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row">
+        <!-- Filtros Lateral -->
+        <div class="col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 100px; border-radius: 15px;">
+                <h5 class="fw-bold mb-3">Categorías</h5>
+                <div class="list-group list-group-flush">
+                    <a asp-action="Index" asp-route-categoriaId="" 
+                       class="list-group-item list-group-item-action border-0 px-0 @(ViewBag.CategoriaSeleccionada == null ? "fw-bold text-primary" : "")">
+                        <i class="fas fa-th-large me-2"></i> Todas
+                    </a>
+                    @if (categorias != null)
+                    {
+                        foreach (var cat in categorias)
+                        {
+                            <a asp-action="Index" asp-route-categoriaId="@cat.CategoriaId" 
+                               class="list-group-item list-group-item-action border-0 px-0 @(ViewBag.CategoriaSeleccionada == cat.CategoriaId ? "fw-bold text-primary" : "")">
+                                <i class="fas fa-chevron-right me-2 small"></i> @cat.Nombre
+                            </a>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div class="col-lg-9">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col">
+                        <div class="card product-card">
+                            <div class="product-img-container">
+                                @if (!string.IsNullOrEmpty(item.ImagenUrl))
+                                {
+                                    <img src="@item.ImagenUrl" class="product-img" alt="@item.Nombre">
+                                }
+                                else
+                                {
+                                    <i class="fas fa-shopping-basket fa-4x text-light"></i>
+                                }
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">@item.Categoria</div>
+                                <h3 class="product-title">@item.Nombre</h3>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="product-price">S/ @item.PrecioVenta.ToString("F2")</span>
+                                    <button class="btn btn-add-cart btnAgregar" 
+                                            data-id="@item.ProductoId" 
+                                            data-nombre="@item.Nombre" 
+                                            data-precio="@item.PrecioVenta">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                                <div class="mt-2">
+                                    <small class="text-muted">Stock: @item.Stock unidades</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $(".btnAgregar").click(function() {
+                var btn = $(this);
+                var data = {
+                    productoId: btn.data("id"),
+                    nombre: btn.data("nombre"),
+                    precio: btn.data("precio")
+                };
+
+                $.post("/Tienda/AgregarAlCarrito", data, function(response) {
+                    if (response.success) {
+                        $("#cartCount").text(response.count);
+                        
+                        // Efecto visual simple
+                        btn.removeClass("btn-primary").addClass("btn-success");
+                        btn.html("<i class='fas fa-check'></i>");
+                        setTimeout(function() {
+                            btn.removeClass("btn-success").addClass("btn-primary");
+                            btn.html("<i class='fas fa-plus'></i>");
+                        }, 1000);
+                    }
+                });
+            });
+        });
+    </script>
+}

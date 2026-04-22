@@ -52,5 +52,19 @@ namespace ConsumoProyectoFinal_Pro_Cat_Usu.Service
             var response = await _httpClient.DeleteAsync($"api/Clientes/{id}");
             return response.IsSuccessStatusCode;
         }
+
+        public async Task<bool> RegistrarAsync(Cliente cliente)
+        {
+            var response = await _httpClient.PostAsJsonAsync("api/Clientes/register", cliente);
+            return response.IsSuccessStatusCode;
+        }
+
+        public async Task<Cliente?> LoginClienteAsync(string email, string password)
+        {
+            var response = await _httpClient.PostAsync($"api/Clientes/login?email={email}&password={password}", null);
+            if (response.IsSuccessStatusCode)
+                return await response.Content.ReadFromJsonAsync<Cliente>();
+            return null;
+        }
     }
 }

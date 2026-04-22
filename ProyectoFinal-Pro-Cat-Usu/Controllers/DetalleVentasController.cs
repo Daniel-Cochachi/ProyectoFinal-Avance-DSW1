@@ -1,4 +1,4 @@
-﻿using InventarioPOS.Models;
+using InventarioPOS.Models;
 using InventarioPOS.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -35,6 +35,13 @@ namespace InventarioPOS.Controllers
                 return BadRequest(new { Message = "Detalle no existe" });
             }
             return Ok(detalle);
+        }
+
+        [HttpGet("venta/{ventaId}")]
+        public async Task<IActionResult> listarPorVenta(int ventaId)
+        {
+            List<DetalleVenta> lista = _detalleVentaService.GetDetalleVentasByVentaId(ventaId);
+            return Ok(lista);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace InventarioPOS.Models
+namespace InventarioPOS.Models
 {
     public class Venta
     {
@@ -9,5 +9,7 @@
 
         // Para INSERT y UPDATE
         public int ClienteId { get; set; }
+        public string Origen { get; set; } = "Tienda";
+        public string EstadoVenta { get; set; } = "Completado";
     }
 }

@@ -41,6 +41,11 @@
                             <i class="fa-solid fa-chart-pie"></i> Dashboard
                         </a>
                     </li>
+                    <li>
+                        <a asp-controller="Tienda" asp-action="Index" class="text-info fw-bold">
+                            <i class="fa-solid fa-shop"></i> Ir a la Tienda
+                        </a>
+                    </li>
                     <li class="menu-title">Gestión</li>
                     <li>
                         <a asp-controller="Categoria" asp-action="Index" class="@(currentPath.Contains("categoria") ? "active" : "")">

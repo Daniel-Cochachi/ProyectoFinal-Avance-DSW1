@@ -22,5 +22,11 @@ namespace ConsumoProyectoFinal_Pro_Cat_Usu.Service
             ConfigurarToken(token);
             return await _httpClient.GetFromJsonAsync<List<DetalleVenta>>("api/DetalleVentas") ?? new List<DetalleVenta>();
         }
+
+        public async Task<List<DetalleVenta>> GetDetallesByVentaAsync(int ventaId, string token)
+        {
+            ConfigurarToken(token);
+            return await _httpClient.GetFromJsonAsync<List<DetalleVenta>>($"api/DetalleVentas/venta/{ventaId}") ?? new List<DetalleVenta>();
+        }
     }
 }

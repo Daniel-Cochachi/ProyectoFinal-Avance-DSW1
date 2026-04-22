@@ -45,6 +45,12 @@
                         </select>
                     </div>
                 </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-muted">URL de Imagen</label>
+                    <input type="text" asp-for="ImagenUrl" class="form-control bg-light border-0" placeholder="https://ejemplo.com/imagen.jpg" autocomplete="off" />
+                    <small class="text-muted">Proporciona un link directo a la imagen del producto.</small>
+                </div>
                 <div class="form-check form-switch mt-3 pl-0 d-flex align-items-center gap-2">
                     <input class="form-check-input m-0" style="width:2.5em;height:1.25em" type="checkbox" role="switch" asp-for="Estado">
                     <label class="form-check-label fw-semibold text-muted mb-0">Producto Activo</label>

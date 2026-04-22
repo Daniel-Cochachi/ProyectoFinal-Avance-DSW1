@@ -23,7 +23,7 @@ namespace ProyectoFinal_Pro_Cat_Usu.Service
             using (SqlConnection con = new SqlConnection(_configuration.GetConnectionString("con1")))
             {
                 con.Open();
-                SqlCommand command = new SqlCommand("sp_Usuario_Login", con);
+                SqlCommand command = new SqlCommand("usp_Usuario_Login", con);
                 command.CommandType = CommandType.StoredProcedure;
                 command.Parameters.AddWithValue("@Username", username);
                 command.Parameters.AddWithValue("@Password", password);
